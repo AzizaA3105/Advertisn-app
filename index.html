@@ -32,11 +32,30 @@
 
     <section id="categories">
       <h2>Business Categories</h2>
-      <div id="categoryFilters" class="category-filters"></div>
+      <div id="categoryButtons" class="category-filters">
+        <button type="button" class="cat-btn active" data-cat="all">All Businesses</button>
+        <button type="button" class="cat-btn" data-cat="accessories">Accessories</button>
+        <button type="button" class="cat-btn" data-cat="retail">Retail &amp; Shopping</button>
+        <button type="button" class="cat-btn" data-cat="food">Food &amp; Catering</button>
+        <button type="button" class="cat-btn" data-cat="catering">Catering</button>
+        <button type="button" class="cat-btn" data-cat="construction">Construction &amp; Trades</button>
+        <button type="button" class="cat-btn" data-cat="beauty">Beauty &amp; Wellness</button>
+        <button type="button" class="cat-btn" data-cat="clothing">Clothing</button>
+        <button type="button" class="cat-btn" data-cat="auto">Auto &amp; Transport</button>
+        <button type="button" class="cat-btn" data-cat="tech">IT &amp; Digital</button>
+        <button type="button" class="cat-btn" data-cat="professional">Finance &amp; Legal</button>
+        <button type="button" class="cat-btn" data-cat="health">Health &amp; Fitness</button>
+        <button type="button" class="cat-btn" data-cat="education">Education &amp; Childcare</button>
+        <button type="button" class="cat-btn" data-cat="events">Events &amp; Media</button>
+        <button type="button" class="cat-btn" data-cat="property">Real Estate &amp; Property</button>
+        <button type="button" class="cat-btn" data-cat="agriculture">Agriculture &amp; Manufacturing</button>
+        <button type="button" class="cat-btn" data-cat="detergents and cleaning">Detergents &amp; Cleaning</button>
+      </div>
     </section>
 
     <section id="listingsSection">
-      <div id="listingsContainer" class="listings-grid"></div>
+      <div id="adsGrid" class="listings-grid"></div>
+      <p id="emptyState" style="display: none;">No businesses listed in this category yet.</p>
     </section>
 
     <section id="about">
@@ -95,11 +114,12 @@
             <option value="property">Real Estate &amp; Property</option>
             <option value="agriculture">Agriculture &amp; Manufacturing</option>
             <option value="catering">Catering</option>
-            <option value="detergents">Detergents and cleaning</option>
+            <option value="detergents and cleaning">Detergents and cleaning</option>
           </select>
           <input type="tel" id="bizPhone" placeholder="Phone / WhatsApp Number (e.g. 065 057 9805)" required />
+          <input type="email" id="bizEmail" placeholder="Business Email (Optional)" />
           <input type="text" id="bizLocation" placeholder="Area / City (e.g. Soweto, Johannesburg)" required />
-          <input type="url" id="bizFacebook" placeholder="Facebook Page or Reviews Link (Optional, https://...)" />
+          <input type="text" id="bizFacebook" placeholder="Facebook Page or Reviews Link (Optional)" />
           <input type="text" id="bizInstagram" placeholder="Instagram Link or @handle (Optional)" />
           <input type="text" id="bizTiktok" placeholder="TikTok Link or @handle (Optional)" />
           <input type="date" id="bizStartDate" title="Advertising Start Date" required />
