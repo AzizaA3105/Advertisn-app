@@ -1,56 +1,72 @@
-<div class="access-form" id="adminLoginBox">
-            <input type="email" id="adminEmailInput" placeholder="Admin email" value="azizahassim40@gmail.com" autocomplete="username" />
-            <input type="password" id="codeInput" placeholder="Enter Firebase password..." autocomplete="current-password" />
-            <button type="button" id="unlockBtn" class="btn">Unlock Admin</button>
-            <button type="button" id="logoutBtn" class="btn btn-secondary" style="display: none;">Sign Out</button>
-          </div>
-          <div id="status-msg"></div>
-          <form id="postAdForm" class="post-ad-form">
-            <h3 id="formHeading">Add Approved Business Listing</h3>
-            <input type="hidden" id="editBizId" value="" />
-            <div class="form-grid">
-              <input type="text" id="bizName" placeholder="Business Name" required />
-              <select id="bizCategory" required>
-                <option value="">Select Business Category...</option>
-                <option value="accessories">Accessories</option>
-                <option value="retail">Retail &amp; Shopping</option>
-                <option value="food">Food, Restaurants &amp; Catering</option>
-                <option value="construction">Construction, Trades &amp; Repairs</option>
-                <option value="beauty">Beauty, Hair &amp; Wellness</option>
-                <option value="clothing">Clothing</option>
-                <option value="auto">Automotive &amp; Transport</option>
-                <option value="tech">IT, Media &amp; Digital Services</option>
-                <option value="professional">Legal, Finance &amp; Consulting</option>
-                <option value="health">Health, Medical &amp; Fitness</option>
-                <option value="education">Education, Training &amp; Childcare</option>
-                <option value="events">Events, Photography &amp; Entertainment</option>
-                <option value="property">Real Estate &amp; Property</option>
-                <option value="agriculture">Agriculture &amp; Manufacturing</option>
-              </select>
-              <input type="tel" id="bizPhone" placeholder="Phone / WhatsApp Number (e.g. 065 057 9805)" required />
-              <input type="text" id="bizLocation" placeholder="Area / City (e.g. Soweto, Johannesburg)" required />
-              <input type="date" id="bizStartDate" title="Advertising Start Date" required />
-              <input type="email" id="bizEmail" placeholder="Business Email (Optional)" />
-              <input type="text" id="bizInstagram" placeholder="Instagram Link or @handle (Optional)" />
-              <input type="text" id="bizTiktok" placeholder="TikTok Link or @handle (Optional)" />
-            </div>
-            <div class="file-upload-box">
-              <label for="bizImage">
-                <strong id="imageLabel">Business Logo or Photo (Optional, Max 1 pic):</strong>
-              </label>
-              <input type="file" id="bizImage" accept="image/*" />
-            </div>
-            <textarea id="bizDesc" rows="3" placeholder="Short description of products or services..." required></textarea>
-            <div class="form-actions">
-              <button type="submit" id="submitBtn" class="btn btn-success">Publish Business Listing</button>
-              <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
-            </div>
-          </form>
-        </div>
-      </main>
-      <footer>
-        <p>&copy; 2026 Biz ShoutOut. All rights reserved. &middot; <a href="#adminPanel" id="footerAdminLink" class="admin-link">Admin</a></p>
-      </footer>
-      <script type="module" src="script.js"></script>
-    </body>
-  </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biz ShoutOut</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <div class="access-form" id="adminLoginBox">
+      <input type="email" id="adminEmailInput" placeholder="Admin email" value="azizahassim40@gmail.com" autocomplete="username" />
+      <input type="password" id="codeInput" placeholder="Enter Firebase password..." autocomplete="current-password" />
+      <button type="button" id="unlockBtn" class="btn">Unlock Admin</button>
+      <button type="button" id="logoutBtn" class="btn btn-secondary" style="display: none;">Sign Out</button>
+    </div>
+
+    <div id="status-msg"></div>
+
+    <form id="postAdForm" class="post-ad-form">
+      <h3 id="formHeading">Add Approved Business Listing</h3>
+      <input type="hidden" id="editBizId" value="" />
+      <div class="form-grid">
+        <input type="text" id="bizName" placeholder="Business Name" required />
+        <select id="bizCategory" required>
+          <option value="">Select Business Category...</option>
+          <option value="accessories">Accessories</option>
+          <option value="retail">Retail &amp; Shopping</option>
+          <option value="food">Food, Restaurants &amp; Catering</option>
+          <option value="construction">Construction, Trades &amp; Repairs</option>
+          <option value="beauty">Beauty, Hair &amp; Wellness</option>
+          <option value="clothing">Clothing</option>
+          <option value="auto">Automotive &amp; Transport</option>
+          <option value="tech">IT, Media &amp; Digital Services</option>
+          <option value="professional">Legal, Finance &amp; Consulting</option>
+          <option value="health">Health, Medical &amp; Fitness</option>
+          <option value="education">Education, Training &amp; Childcare</option>
+          <option value="events">Events, Photography &amp; Entertainment</option>
+          <option value="property">Real Estate &amp; Property</option>
+          <option value="agriculture">Agriculture &amp; Manufacturing</option>
+        </select>
+        <input type="tel" id="bizPhone" placeholder="Phone / WhatsApp Number (e.g. 065 057 9805)" required />
+        <input type="text" id="bizLocation" placeholder="Area / City (e.g. Soweto, Johannesburg)" required />
+        <input type="date" id="bizStartDate" title="Advertising Start Date" required />
+        <input type="email" id="bizEmail" placeholder="Business Email (Optional)" />
+        <input type="text" id="bizInstagram" placeholder="Instagram Link or @handle (Optional)" />
+        <input type="text" id="bizTiktok" placeholder="TikTok Link or @handle (Optional)" />
+      </div>
+
+      <div class="file-upload-box">
+        <label for="bizImage">
+          <strong id="imageLabel">Business Logo or Photo (Optional, Max 1 pic):</strong>
+        </label>
+        <input type="file" id="bizImage" accept="image/*" />
+      </div>
+
+      <textarea id="bizDesc" rows="3" placeholder="Short description of products or services..." required></textarea>
+
+      <div class="form-actions">
+        <button type="submit" id="submitBtn" class="btn btn-success">Publish Business Listing</button>
+        <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Biz ShoutOut. All rights reserved. &middot; <a href="#adminPanel" id="footerAdminLink" class="admin-link">Admin</a></p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
