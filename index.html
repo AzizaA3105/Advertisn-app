@@ -1,164 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biz ShoutOut - Business Directory & Advertising</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <header>
-    <div class="brand">Biz <span>ShoutOut</span></div>
-    <nav>
-      <a href="#listings">Categories</a>
-      <a href="#advertise">Advertise</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="#disclaimer">Disclaimer</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <h1>Explore Local Businesses &amp; Services</h1>
-    <p>Browse business categories for free, contact verified advertisers directly, or get your business listed for R100 per month.</p>
-  </section>
-
-  <main class="container">
-    <!-- Customer-Facing Advertise Call-To-Action Box -->
-    <div class="access-box" id="advertise">
-      <div class="access-info">
-       <h2>Want to Advertise Your Business Here?</h2>
-<p>Get listed in our directory for just <strong>R100/month</strong> (no contracts—cancel anytime). Please contact us on WhatsApp for banking details and send your business info &amp; 1 logo/photo to go live.</p>
-</div>
-
-      <div class="access-form">
-        <a href="https://wa.me/27650579805" target="_blank" rel="noopener" class="btn btn-whatsapp">
-          💬 Request Banking Details
-        </a>
-      </div>
-    </div>
-
-    <!-- All Business Categories Filter -->
-    <h2 class="section-title" id="listings">Business Categories</h2>
-    <div class="categories" id="categoryButtons">
-      <button type="button" class="cat-btn active" data-cat="all">All Businesses</button>
-      <button type="button" class="cat-btn" data-cat="accessories">Accessories</button>
-      <button type="button" class="cat-btn" data-cat="retail">Retail &amp; Shopping</button>
-      <button type="button" class="cat-btn" data-cat="food">Food &amp; Catering</button>
-      <button type="button" class="cat-btn" data-cat="construction">Construction &amp; Trades</button>
-      <button type="button" class="cat-btn" data-cat="beauty">Beauty &amp; Wellness</button>
-      <button type="button" class="cat-btn" data-cat="clothing">Clothing</button>
-      <button type="button" class="cat-btn" data-cat="auto">Auto &amp; Transport</button>
-      <button type="button" class="cat-btn" data-cat="tech">IT &amp; Digital</button>
-      <button type="button" class="cat-btn" data-cat="professional">Finance &amp; Legal</button>
-      <button type="button" class="cat-btn" data-cat="health">Health &amp; Fitness</button>
-      <button type="button" class="cat-btn" data-cat="education">Education &amp; Childcare</button>
-      <button type="button" class="cat-btn" data-cat="events">Events &amp; Media</button>
-      <button type="button" class="cat-btn" data-cat="property">Real Estate &amp; Property</button>
-      <button type="button" class="cat-btn" data-cat="agriculture">Agriculture &amp; Manufacturing</button>
-      
-      
-    </div>
-
-    <!-- Empty State Message -->
-    <div id="emptyState" class="empty-state">
-      <p>No businesses listed in this category yet. Click <strong>"Request Banking Details"</strong> above to list your business first!</p>
-    </div>
-
-    <!-- Dynamic Business Listings Grid -->
-    <div class="grid" id="adsGrid"></div>
-
-    <!-- About Us Section -->
-    <div class="info-section" id="about">
-  <h2>About Biz ShoutOut</h2>
-  <p><strong>Our Mission:</strong> Biz ShoutOut was created to give local entrepreneurs, small businesses, and service providers an affordable space to be discovered online without expensive agency fees.</p>
-  <p><strong>Why List With Us:</strong> Customers can browse by industry in seconds and reach out to you directly via phone or WhatsApp—with zero middleman commissions taken from your sales.</p>
-  <p><strong>Simple, Transparent Pricing:</strong> List your business in the directory for just <strong>R100/month</strong> (includes 1 logo or promo photo)—cancel anytime with no lock-in contracts.</p>
-</div>
-
-    <!-- Contact & Payment Details Request Section -->
-    <div class="info-section" id="contact">
-      <h2>Contact &amp; Payment Details</h2>
-      <p><strong>How to Pay &amp; Get Listed:</strong> Please contact us via WhatsApp or email to request our banking details for your <strong>R100 a month listing</strong>
-        <p></p> Once payment is confirmed, send us your business name, category, location, contact number, description, and 1 photo/logo to be published.</p>
-      <p>📱 <strong>WhatsApp:</strong> <a href="https://wa.me/27650579805" target="_blank" rel="noopener" class="contact-link">Click Here to Request Banking Details on WhatsApp (065 057 9805)</a></p>
-      <p>📞 <strong>Office Line:</strong> 065 057 9805</p>
-      <p>📧 <strong>Email:</strong> <a href="mailto:azizahassim40@gmail.com" class="contact-link">azizahassim40@gmail.com</a></p>
-      <p>🕒 <strong>Support Hours:</strong> Monday – Saturday, 09:00 – 18:00 SAST</p>
-    </div>
-
-    <!-- Platform Disclaimer Section -->
-    <div class="disclaimer-box" id="disclaimer">
-      <h3>⚠️ Important Disclaimer &amp; Buyer Safety Notice</h3>
-      <p>
-        <strong>Biz ShoutOut acts strictly as an online advertising directory and listing platform.</strong> We do not own, endorse, employ, or guarantee any of the businesses, products, or services advertised on this site, nor are we a party to any transaction or agreement between buyers and sellers.
-      </p>
-      <p>
-        All communications, pricing negotiations, payments, deliveries, and service arrangements take place directly between the customer and the advertiser. <strong>Biz ShoutOut accepts no liability or responsibility</strong> for any disputes, financial loss, unsatisfactory service, fraud, damage, or claims arising from dealings between buyers and sellers.
-      </p>
-      <p>
-        <strong>Safety Tip:</strong> Customers are strongly advised to verify business credentials, inspect goods or agree on written terms before making upfront payments or deposits.
-      </p>
-    </div>
-
-    <!-- Discreet Admin Panel -->
-    <div class="admin-panel" id="adminPanel">
-      <h3>🔒 Admin Listing Manager</h3>
-      <div class="access-form" id="adminLoginBox">
-        <input type="email" id="adminEmailInput" placeholder="Admin email" value="azizahassim40@gmail.com" autocomplete="username" />
-        <input type="password" id="codeInput" placeholder="Enter Firebase password..." autocomplete="current-password" />
-        <button type="button" id="unlockBtn" class="btn">Unlock Admin</button>
-        <button type="button" id="logoutBtn" class="btn btn-secondary" style="display: none;">Sign Out</button>
-      </div>
-      <div id="status-msg"></div>
-
-      <form id="postAdForm" class="post-ad-form">
-        <h3 id="formHeading">Add Approved Business Listing</h3>
-        <input type="hidden" id="editBizId" value="" />
-        <div class="form-grid">
-          <input type="text" id="bizName" placeholder="Business Name" required />
-          <select id="bizCategory" required>
-            
-            <option value="">Select Business Category...</option>
-            <option value="accessories"> Accessories &amp; Accessories</option>
-            <option value="retail">Retail &amp; Shopping</option>
-            <option value="food">Food, Restaurants &amp; Catering</option>
-            <option value="construction">Construction, Trades &amp; Repairs</option>
-            <option value="beauty">Beauty, Hair &amp; Wellness</option>
-            <option value="clothing">Clothing</option>
-            <option value="auto">Automotive &amp; Transport</option>
-            <option value="tech">IT, Media &amp; Digital Services</option>
-            <option value="professional">Legal, Finance &amp; Consulting</option>
-            <option value="health">Health, Medical &amp; Fitness</option>
-            <option value="education">Education, Training &amp; Childcare</option>
-            <option value="events">Events, Photography &amp; Entertainment</option>
-            <option value="property">Real Estate &amp; Property</option>
-            <option value="agriculture">Agriculture &amp; Manufacturing</option>
-            
-            
-          </select>
-          <input type="tel" id="bizPhone" placeholder="Phone / WhatsApp Number (e.g. 065 057 9805)" required />
-          <input type="text" id="bizLocation" placeholder="Area / City (e.g. Soweto, Johannesburg)" required />
-          <input type="date" id="bizStartDate" title="Advertising Start Date" required />
+<div class="access-form" id="adminLoginBox">
+            <input type="email" id="adminEmailInput" placeholder="Admin email" value="azizahassim40@gmail.com" autocomplete="username" />
+            <input type="password" id="codeInput" placeholder="Enter Firebase password..." autocomplete="current-password" />
+            <button type="button" id="unlockBtn" class="btn">Unlock Admin</button>
+            <button type="button" id="logoutBtn" class="btn btn-secondary" style="display: none;">Sign Out</button>
+          </div>
+          <div id="status-msg"></div>
+          <form id="postAdForm" class="post-ad-form">
+            <h3 id="formHeading">Add Approved Business Listing</h3>
+            <input type="hidden" id="editBizId" value="" />
+            <div class="form-grid">
+              <input type="text" id="bizName" placeholder="Business Name" required />
+              <select id="bizCategory" required>
+                <option value="">Select Business Category...</option>
+                <option value="accessories">Accessories</option>
+                <option value="retail">Retail &amp; Shopping</option>
+                <option value="food">Food, Restaurants &amp; Catering</option>
+                <option value="construction">Construction, Trades &amp; Repairs</option>
+                <option value="beauty">Beauty, Hair &amp; Wellness</option>
+                <option value="clothing">Clothing</option>
+                <option value="auto">Automotive &amp; Transport</option>
+                <option value="tech">IT, Media &amp; Digital Services</option>
+                <option value="professional">Legal, Finance &amp; Consulting</option>
+                <option value="health">Health, Medical &amp; Fitness</option>
+                <option value="education">Education, Training &amp; Childcare</option>
+                <option value="events">Events, Photography &amp; Entertainment</option>
+                <option value="property">Real Estate &amp; Property</option>
+                <option value="agriculture">Agriculture &amp; Manufacturing</option>
+              </select>
+              <input type="tel" id="bizPhone" placeholder="Phone / WhatsApp Number (e.g. 065 057 9805)" required />
+              <input type="text" id="bizLocation" placeholder="Area / City (e.g. Soweto, Johannesburg)" required />
+              <input type="date" id="bizStartDate" title="Advertising Start Date" required />
+              <input type="email" id="bizEmail" placeholder="Business Email (Optional)" />
+              <input type="text" id="bizInstagram" placeholder="Instagram Link or @handle (Optional)" />
+              <input type="text" id="bizTiktok" placeholder="TikTok Link or @handle (Optional)" />
+            </div>
+            <div class="file-upload-box">
+              <label for="bizImage">
+                <strong id="imageLabel">Business Logo or Photo (Optional, Max 1 pic):</strong>
+              </label>
+              <input type="file" id="bizImage" accept="image/*" />
+            </div>
+            <textarea id="bizDesc" rows="3" placeholder="Short description of products or services..." required></textarea>
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-success">Publish Business Listing</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+            </div>
+          </form>
         </div>
-        <div class="file-upload-box">
-          <label for="bizImage"><strong id="imageLabel">Business Logo or Photo (Optional, Max 1 pic):</strong></label>
-          <input type="file" id="bizImage" accept="image/*" />
-        </div>
-        <textarea id="bizDesc" rows="3" placeholder="Short description of products or services..." required></textarea>
-        <div class="form-actions">
-          <button type="submit" id="submitBtn" class="btn btn-success">Publish Business Listing</button>
-          <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
-        </div>
-      </form>
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Biz ShoutOut. All rights reserved. &middot; <a href="#adminPanel" id="footerAdminLink" class="admin-link">Admin</a></p>
-  </footer>
-
-  <script type="module" src="script.js"></script>
-</body>
-</html>
+      </main>
+      <footer>
+        <p>&copy; 2026 Biz ShoutOut. All rights reserved. &middot; <a href="#adminPanel" id="footerAdminLink" class="admin-link">Admin</a></p>
+      </footer>
+      <script type="module" src="script.js"></script>
+    </body>
+  </html>
