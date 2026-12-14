@@ -31,12 +31,12 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const listingsCol = collection(db, "listings");
 
-const INITIAL_PERIOD_DAYS = 90; // ~3 months included in R150 starter listing
-
 const CATEGORY_LABELS = {
   all: "All Businesses",
+  accessories: "Accessories",
   retail: "Retail & Shopping",
   food: "Food & Catering",
+  catering: "Catering",
   construction: "Construction & Trades",
   beauty: "Beauty & Wellness",
   auto: "Auto & Transport",
@@ -47,7 +47,14 @@ const CATEGORY_LABELS = {
   events: "Events & Media",
   property: "Real Estate & Property",
   agriculture: "Agriculture & Manufacturing",
-  clothing: "Clothing"
+  clothing: "Clothing",
+  "detergents and cleaning": "Detergents & Cleaning"
+};
+
+// Optional fallback photos shown only when a listing has no uploaded image
+const CATEGORY_DEFAULT_IMAGES = {
+  clothing:
+    "https://ksfglobal-media.s3.eu-north-1.amazonaws.com/uploads/2023/11/burgess-milner-OYYE4g-I5ZQ-unsplash-scaled.jpg"
 };
 
 let listings = [];
@@ -70,11 +77,16 @@ const editBizId = document.getElementById("editBizId");
 const bizName = document.getElementById("bizName");
 const bizCategory = document.getElementById("bizCategory");
 const bizPhone = document.getElementById("bizPhone");
+const bizEmail = document.getElementById("bizEmail");
 const bizLocation = document.getElementById("bizLocation");
+const bizFacebook = document.getElementById("bizFacebook");
+const bizInstagram = document.getElementById("bizInstagram");
+const bizTiktok = document.getElementById("bizTiktok");
 const bizStartDate = document.getElementById("bizStartDate");
 const bizImage = document.getElementById("bizImage");
 const imageLabel = document.getElementById("imageLabel");
 const bizDesc = document.getElementById("bizDesc");
+const bizTestimonial = document.getElementById("bizTestimonial");
 const submitBtn = document.getElementById("submitBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 const footerAdminLink = document.getElementById("footerAdminLink");
@@ -138,6 +150,27 @@ function normalizePhone(rawPhone) {
   return digits;
 }
 
+function normalizeEmail(rawEmail) {
+  const trimmed = (rawEmail || "").trim();
+  if (!trimmed) return "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed) ? trimmed : "";
+}
+
+function normalizeHttpUrl(rawUrl) {
+  const trimmed = (rawUrl || "").trim();
+  if (!trimmed) return "";
+  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
 function showStatus(message, color = "#0f172a") {
   if (!statusMsg) return;
   statusMsg.textContent = message;
@@ -147,76 +180,6 @@ function showStatus(message, color = "#0f172a") {
 function setAdminFormVisible(visible) {
   if (!postAdForm) return;
   postAdForm.style.display = visible ? "block" : "none";
-}
-
-// 3-Month Starter + R50/Month Billing Calculation
-function getBillingStatus(biz) {
-  if (!biz.startDate) {
-    return {
-      isDue: false,
-      label: "Start date not set"
-    };
-  }
-
-  const start = new Date(`${biz.startDate}T00:00:00`);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-  if (Number.isNaN(start.getTime())) {
-    return {
-      isDue: false,
-      label: "Invalid start date"
-    };
-  }
-
-  const elapsedDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
-
-  if (elapsedDays < INITIAL_PERIOD_DAYS) {
-    const daysLeft = INITIAL_PERIOD_DAYS - elapsedDays;
-    return {
-      isDue: false,
-      label: `Included 3-month period (${daysLeft} day${daysLeft === 1 ? "" : "s"} left)`
-    };
-  }
-
-  const extraDays = elapsedDays - INITIAL_PERIOD_DAYS;
-  const cyclesElapsed = Math.floor(extraDays / 30) + 1;
-  const daysIntoCycle = extraDays % 30;
-  const daysUntilNextCycle = 30 - daysIntoCycle;
-
-  if (daysIntoCycle === 0) {
-    return {
-      isDue: true,
-      label: `R50/mo renewal due today (Cycle #${cyclesElapsed})`
-    };
-  }
-
-  return {
-    isDue: false,
-    label: `Active monthly cycle #${cyclesElapsed} (R50/mo · next check in ${daysUntilNextCycle}d)`
-  };
-}
-
-async function renewListingCycle(id) {
-  if (!isAdminUnlocked) return;
-  const target = listings.find((item) => item.id === id);
-  if (!target) return;
-
-  const currentStart = new Date(`${target.startDate}T00:00:00`);
-  const shifted = new Date(currentStart.getTime() + 30 * 24 * 60 * 60 * 1000);
-  const today = new Date();
-  const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-
-  const nextDate = shifted > todayMidnight ? shifted : todayMidnight;
-  const updatedDate = nextDate.toISOString().split("T")[0];
-
-  try {
-    await updateDoc(doc(db, "listings", id), { startDate: updatedDate });
-    showStatus(`Recorded renewal for "${target.name}".`, "#059669");
-  } catch (err) {
-    console.error("Failed to renew listing:", err);
-    showStatus("Could not update renewal date.", "#dc2626");
-  }
 }
 
 // Category Filtering
@@ -255,12 +218,30 @@ function renderListings() {
 
     const contentWrap = document.createElement("div");
 
-    if (biz.image) {
+    const fallbackImg = CATEGORY_DEFAULT_IMAGES[biz.category] || "";
+    const displayImgSrc = biz.image || fallbackImg;
+    const isSampleImage = !biz.image && Boolean(fallbackImg);
+
+    if (displayImgSrc) {
+      const imgWrap = document.createElement("div");
+      imgWrap.className = "card-img-wrap";
+
       const img = document.createElement("img");
-      img.src = biz.image;
-      img.alt = `${biz.name} logo or photo`;
+      img.src = displayImgSrc;
+      img.alt = isSampleImage
+        ? `Sample ${CATEGORY_LABELS[biz.category] || biz.category} photo for ${biz.name}`
+        : `${biz.name} logo or photo`;
       img.className = "card-img";
-      contentWrap.appendChild(img);
+      imgWrap.appendChild(img);
+
+      if (isSampleImage) {
+        const sampleTag = document.createElement("span");
+        sampleTag.className = "sample-photo-tag";
+        sampleTag.textContent = "Sample category photo";
+        imgWrap.appendChild(sampleTag);
+      }
+
+      contentWrap.appendChild(imgWrap);
     }
 
     const cardTop = document.createElement("div");
@@ -299,6 +280,23 @@ function renderListings() {
 
     contentWrap.append(cardTop, title, desc);
 
+    const testimonialText = (biz.testimonial || "").trim();
+    if (testimonialText) {
+      const testimonialBox = document.createElement("div");
+      testimonialBox.className = "testimonial-box";
+
+      const testimonialHeading = document.createElement("div");
+      testimonialHeading.className = "testimonial-label";
+      testimonialHeading.textContent = "💬 Testimonial";
+
+      const testimonialQuote = document.createElement("p");
+      testimonialQuote.className = "testimonial-text";
+      testimonialQuote.textContent = testimonialText;
+
+      testimonialBox.append(testimonialHeading, testimonialQuote);
+      contentWrap.appendChild(testimonialBox);
+    }
+
     const contactBox = document.createElement("div");
     contactBox.className = "contact-box";
 
@@ -327,23 +325,61 @@ function renderListings() {
       contactBox.appendChild(phoneLine);
     }
 
-    if (isAdminUnlocked) {
-      const billing = getBillingStatus(biz);
-      const pill = document.createElement("span");
-      pill.className = `billing-badge ${
-        billing.isDue ? "billing-due" : "billing-free-period"
-      }`;
-      pill.textContent = billing.label;
-      contactBox.appendChild(pill);
+    const emailAddr = normalizeEmail(biz.email);
+    if (emailAddr) {
+      const emailLine = document.createElement("div");
+      const mailLink = document.createElement("a");
+      mailLink.href = `mailto:${emailAddr}`;
+      mailLink.className = "email-link";
+      mailLink.textContent = `✉️ ${emailAddr}`;
+      emailLine.appendChild(mailLink);
+      contactBox.appendChild(emailLine);
+    }
 
-      if (billing.isDue) {
-        const renewBtn = document.createElement("button");
-        renewBtn.type = "button";
-        renewBtn.className = "renew-btn";
-        renewBtn.textContent = "Mark R50 Renewed";
-        renewBtn.addEventListener("click", () => renewListingCycle(biz.id));
-        contactBox.appendChild(renewBtn);
-      }
+    const socialLinks = [];
+    const fbUrl = normalizeHttpUrl(biz.facebookUrl);
+    const igUrl = normalizeHttpUrl(biz.instagramUrl);
+    const ttUrl = normalizeHttpUrl(biz.tiktokUrl);
+
+    if (fbUrl) {
+      const fbLink = document.createElement("a");
+      fbLink.href = fbUrl;
+      fbLink.target = "_blank";
+      fbLink.rel = "noopener";
+      fbLink.className = "fb-link";
+      fbLink.textContent = "👍 Facebook";
+      socialLinks.push(fbLink);
+    }
+
+    if (igUrl) {
+      const igLink = document.createElement("a");
+      igLink.href = igUrl;
+      igLink.target = "_blank";
+      igLink.rel = "noopener";
+      igLink.className = "ig-link";
+      igLink.textContent = "📸 Instagram";
+      socialLinks.push(igLink);
+    }
+
+    if (ttUrl) {
+      const ttLink = document.createElement("a");
+      ttLink.href = ttUrl;
+      ttLink.target = "_blank";
+      ttLink.rel = "noopener";
+      ttLink.className = "tt-link";
+      ttLink.textContent = "🎵 TikTok";
+      socialLinks.push(ttLink);
+    }
+
+    if (socialLinks.length > 0) {
+      const socialLine = document.createElement("div");
+      socialLinks.forEach((node, index) => {
+        if (index > 0) {
+          socialLine.appendChild(document.createTextNode(" · "));
+        }
+        socialLine.appendChild(node);
+      });
+      contactBox.appendChild(socialLine);
     }
 
     card.append(contentWrap, contactBox);
@@ -462,9 +498,14 @@ postAdForm?.addEventListener("submit", async (event) => {
     name: bizName.value.trim(),
     category: bizCategory.value,
     phone: bizPhone.value.trim(),
+    email: normalizeEmail(bizEmail?.value || ""),
     location: bizLocation.value.trim(),
+    facebookUrl: normalizeHttpUrl(bizFacebook?.value || ""),
+    instagramUrl: normalizeHttpUrl(bizInstagram?.value || ""),
+    tiktokUrl: normalizeHttpUrl(bizTiktok?.value || ""),
     startDate: bizStartDate.value,
     description: bizDesc.value.trim(),
+    testimonial: (bizTestimonial?.value || "").trim(),
     image: imageData
   };
 
@@ -495,9 +536,14 @@ function startEditListing(id) {
   bizName.value = item.name;
   bizCategory.value = item.category;
   bizPhone.value = item.phone;
+  if (bizEmail) bizEmail.value = item.email || "";
   bizLocation.value = item.location;
+  if (bizFacebook) bizFacebook.value = item.facebookUrl || "";
+  if (bizInstagram) bizInstagram.value = item.instagramUrl || "";
+  if (bizTiktok) bizTiktok.value = item.tiktokUrl || "";
   bizStartDate.value = item.startDate || "";
   bizDesc.value = item.description;
+  if (bizTestimonial) bizTestimonial.value = item.testimonial || "";
   bizImage.value = "";
 
   formHeading.textContent = `Edit Listing: ${item.name}`;
