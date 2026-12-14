@@ -305,14 +305,31 @@ nav a:hover {
   justify-content: space-between;
 }
 
+.card-img-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
 .card-img {
   width: 100%;
   height: 180px;
   object-fit: cover;
   border-radius: 10px;
-  margin-bottom: 1rem;
+  display: block;
   border: 1px solid #e2e8f0;
   background-color: #f8fafc;
+}
+
+.sample-photo-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .card-top {
@@ -373,7 +390,35 @@ nav a:hover {
 .card p {
   color: var(--text-muted);
   font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+/* Separate Testimonial Block on Card */
+.testimonial-box {
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
   margin-bottom: 1.25rem;
+  border-top: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.testimonial-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card p.testimonial-text {
+  color: var(--dark);
+  font-style: italic;
+  font-size: 0.88rem;
+  margin-bottom: 0;
 }
 
 /* Open Contact Box on Every Card */
@@ -395,6 +440,23 @@ nav a:hover {
 
 .contact-box a:hover {
   text-decoration: underline;
+}
+
+.contact-box a.email-link {
+  color: var(--dark);
+  word-break: break-word;
+}
+
+.contact-box a.fb-link {
+  color: var(--primary);
+}
+
+.contact-box a.ig-link {
+  color: #be185d;
+}
+
+.contact-box a.tt-link {
+  color: #0f172a;
 }
 
 /* About & Contact Info Sections */
@@ -489,43 +551,4 @@ footer {
   font-size: 0.9rem;
   font-weight: 600;
   margin-top: 5px;
-}
-
-/* Admin 3-Month / R50 Monthly Fee Status Pill */
-.billing-badge {
-  display: block;
-  margin-top: 0.75rem;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.billing-free-period {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
-}
-
-.billing-due {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-.renew-btn {
-  display: inline-block;
-  margin-top: 6px;
-  background: #059669;
-  color: #ffffff;
-  border: none;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.renew-btn:hover {
-  background: #047857;
 }
