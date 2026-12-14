@@ -25,20 +25,20 @@ body {
 header {
   background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
   color: white;
-  padding: 1rem 5%;
+  padding: 0.9rem 5%;
   position: sticky;
   top: 0;
   z-index: 100;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem 1rem;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .brand {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -47,12 +47,18 @@ header {
   color: var(--accent);
 }
 
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+}
+
 nav a {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  margin-left: 20px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   transition: color 0.2s;
 }
 
@@ -65,62 +71,67 @@ nav a:hover {
   background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
   color: white;
   text-align: center;
-  padding: 4rem 1.5rem 5rem;
+  padding: 3rem 1.5rem 3.5rem;
 }
 
 .hero h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
   margin-bottom: 0.75rem;
 }
 
 .hero p {
-  color: #cbd5e1;
+  color: #e2e8f0;
   max-width: 650px;
-  margin: 0 auto 1.5rem;
-  font-size: 1.1rem;
+  margin: 0 auto;
+  font-size: 1.05rem;
 }
 
 /* Main Container */
 .container {
   max-width: 1150px;
-  margin: -2.5rem auto 3rem;
-  padding: 0 1.5rem;
+  margin: 1.75rem auto 3rem;
+  padding: 0 1.25rem;
 }
 
 /* Once-Off Payment & Advertise Box */
 .access-box {
   background: var(--card-bg);
   border-radius: 16px;
-  padding: 1.75rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
   border: 1px solid #e2e8f0;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1rem 1.5rem;
 }
 
 .access-info {
-  flex: 1 1 350px;
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .access-info h2 {
   font-size: 1.3rem;
   color: var(--primary);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
 }
 
 .access-info p {
   color: var(--text-muted);
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .access-form {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .access-form input {
@@ -130,6 +141,7 @@ nav a:hover {
   font-size: 1rem;
   outline: none;
   width: 220px;
+  max-width: 100%;
 }
 
 .access-form input:focus {
@@ -141,12 +153,13 @@ nav a:hover {
   background: var(--primary);
   color: white;
   border: none;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.4rem;
   border-radius: 10px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.1s;
   font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 .btn:hover {
@@ -244,8 +257,8 @@ nav a:hover {
 
 /* Category Filter Pills */
 .section-title {
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
+  font-size: 1.55rem;
+  margin-bottom: 0.9rem;
   color: var(--dark);
 }
 
@@ -253,16 +266,16 @@ nav a:hover {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .cat-btn {
   background: white;
   border: 1px solid #cbd5e1;
-  padding: 0.55rem 1.1rem;
+  padding: 0.48rem 1rem;
   border-radius: 30px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   cursor: pointer;
   color: var(--dark);
   transition: all 0.2s;
@@ -289,7 +302,7 @@ nav a:hover {
 /* Listings Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
   margin-bottom: 3rem;
 }
@@ -312,7 +325,7 @@ nav a:hover {
 
 .card-img {
   width: 100%;
-  height: 180px;
+  height: 190px;
   object-fit: cover;
   border-radius: 10px;
   display: block;
@@ -551,4 +564,21 @@ footer {
   font-size: 0.9rem;
   font-weight: 600;
   margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin-top: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .access-box,
+  .info-section,
+  .card {
+    padding: 1.2rem;
+  }
+
+  .access-form .btn {
+    width: 100%;
+  }
 }
