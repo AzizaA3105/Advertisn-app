@@ -15,7 +15,7 @@
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="#disclaimer">Disclaimer</a>
+      <a href="#legalModal" class="open-legal-modal">Disclaimer &amp; Privacy</a>
     </nav>
   </header>
 
@@ -87,20 +87,6 @@
       <p>🕒 <strong>Support Hours:</strong> Monday – Saturday, 09:00 – 18:00 SAST</p>
     </div>
 
-    <!-- Platform Disclaimer Section -->
-    <div class="disclaimer-box" id="disclaimer">
-      <h3>⚠️ Important Disclaimer &amp; Buyer Safety Notice</h3>
-      <p>
-        <strong>Biz ShoutOut acts strictly as an online advertising directory and listing platform.</strong> We do not own, endorse, employ, or guarantee any of the businesses, products, or services advertised on this site, nor are we a party to any transaction or agreement between buyers and sellers.
-      </p>
-      <p>
-        All communications, pricing negotiations, payments, deliveries, and service arrangements take place directly between the customer and the advertiser. <strong>Biz ShoutOut accepts no liability or responsibility</strong> for any disputes, financial loss, unsatisfactory service, fraud, damage, or claims arising from dealings between buyers and sellers.
-      </p>
-      <p>
-        <strong>Safety Tip:</strong> Customers are strongly advised to verify business credentials, inspect goods or agree on written terms before making upfront payments or deposits.
-      </p>
-    </div>
-
     <!-- Discreet Admin Panel -->
     <div class="admin-panel" id="adminPanel">
       <h3>🔒 Admin Listing Manager</h3>
@@ -158,8 +144,71 @@
     </div>
   </main>
 
+  <!-- Legal Popup Modal (Hidden by default) -->
+  <div id="legalModal" class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="legal-modal-content">
+      <button type="button" class="legal-close" id="closeLegalModal" aria-label="Close modal">&times;</button>
+
+      <h2 id="legalModalTitle">Disclaimer</h2>
+      <p>
+        <strong>Biz ShoutOut</strong> acts strictly as an online advertising directory and listing platform.
+        We do not endorse, verify, or guarantee any listed businesses, products, or services.
+        All communication, meetings, negotiations, deliveries, and payments take place directly
+        between the buyer and seller (user and listed business) at their own risk. We are not
+        liable for any disputes, financial loss, unsatisfactory service, fraud, damage, or claims
+        arising from those interactions, and we reserve the right to remove any listing at our discretion.
+      </p>
+      <p>
+        <strong>Safety Tip:</strong> Customers are advised to verify business details, inspect goods,
+        or agree on clear terms before making upfront payments or deposits.
+      </p>
+
+      <hr class="legal-divider" />
+
+      <h2>Privacy Policy (POPIA)</h2>
+      <p><strong>Effective Date:</strong> December 2026</p>
+      <p>
+        <strong>Biz ShoutOut</strong> is committed to protecting personal information in accordance with
+        South Africa’s Protection of Personal Information Act (POPIA).
+      </p>
+
+      <h3>1. Information We Collect</h3>
+      <p>
+        We only collect information needed to display business listings on the directory, including
+        business name, category, description, area/location, contact details (phone, WhatsApp, email),
+        and optional social media links (Facebook, Instagram, TikTok). Visitors do not need an account
+        to browse listings.
+      </p>
+
+      <h3>2. How We Use Your Information</h3>
+      <p>
+        Submitted listing details are used solely to publish and display business listings publicly,
+        allow customers to contact businesses directly (such as via WhatsApp or phone), and update or
+        remove listings upon request.
+      </p>
+
+      <h3>3. Third-Party Services &amp; Links</h3>
+      <p>
+        Listing data is hosted using <strong>Google Firebase</strong>. External links (such as WhatsApp,
+        Facebook, Instagram, and TikTok) are governed by those platforms' respective privacy policies.
+      </p>
+
+      <h3>4. Your Rights &amp; Contact</h3>
+      <p>
+        You have the right to request access to, correction of, or permanent deletion of your listing
+        and contact details at any time. To request changes or removal, contact us at
+        <a href="mailto:azizahassim40@gmail.com">azizahassim40@gmail.com</a> or via WhatsApp on
+        <strong>065 057 9805</strong>.
+      </p>
+    </div>
+  </div>
+
   <footer>
-    <p>&copy; 2026 Biz ShoutOut. All rights reserved. &middot; <a href="#adminPanel" id="footerAdminLink" class="admin-link">Admin</a></p>
+    <p>
+      &copy; 2026 Biz ShoutOut. All rights reserved. &middot;
+      <a href="#legalModal" class="open-legal-modal">Disclaimer &amp; Privacy Policy</a> &middot;
+      <a href="#adminPanel" id="footerAdminLink" class="admin-link">Admin</a>
+    </p>
   </footer>
 
   <script type="module" src="script.js"></script>
