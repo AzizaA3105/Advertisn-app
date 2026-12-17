@@ -91,6 +91,41 @@ const submitBtn = document.getElementById("submitBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 const footerAdminLink = document.getElementById("footerAdminLink");
 
+// Legal Popup Modal References
+const legalModal = document.getElementById("legalModal");
+const closeLegalModalBtn = document.getElementById("closeLegalModal");
+const openLegalModalLinks = document.querySelectorAll(".open-legal-modal");
+
+function openLegalModal(e) {
+  if (e) e.preventDefault();
+  if (!legalModal) return;
+  legalModal.classList.add("open");
+  closeLegalModalBtn?.focus();
+}
+
+function closeLegalModal() {
+  if (!legalModal) return;
+  legalModal.classList.remove("open");
+}
+
+openLegalModalLinks.forEach((link) => {
+  link.addEventListener("click", openLegalModal);
+});
+
+closeLegalModalBtn?.addEventListener("click", closeLegalModal);
+
+legalModal?.addEventListener("click", (event) => {
+  if (event.target === legalModal) {
+    closeLegalModal();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && legalModal?.classList.contains("open")) {
+    closeLegalModal();
+  }
+});
+
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
   if (bizStartDate && !bizStartDate.value) {
