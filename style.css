@@ -487,31 +487,95 @@ nav a:hover {
   text-decoration: underline;
 }
 
-/* Disclaimer Section */
-.disclaimer-box {
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  border-left: 5px solid #d97706;
-  border-radius: 12px;
-  padding: 1.5rem 1.75rem;
-  margin-bottom: 2rem;
-  color: #451a03;
-  font-size: 0.9rem;
+/* Legal Popup Modal */
+.legal-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.65);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.legal-modal.open {
+  display: flex;
+}
+
+.legal-modal-content {
+  background-color: var(--card-bg);
+  color: var(--dark);
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 16px;
+  position: relative;
+  text-align: left;
   line-height: 1.6;
+  font-size: 0.94rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e2e8f0;
 }
 
-.disclaimer-box h3 {
-  color: #92400e;
-  font-size: 1.05rem;
+.legal-modal-content h2 {
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin-top: 0;
   margin-bottom: 0.6rem;
+  padding-right: 2rem;
 }
 
-.disclaimer-box p {
+.legal-modal-content h3 {
+  color: var(--dark);
+  font-size: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.legal-modal-content p {
+  color: var(--dark);
   margin-bottom: 0.65rem;
 }
 
-.disclaimer-box p:last-child {
-  margin-bottom: 0;
+.legal-modal-content a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.legal-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 1.25rem 0;
+}
+
+.legal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: #f1f5f9;
+  color: var(--dark);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 1.3rem;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legal-close:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
 }
 
 /* Discreet Admin Panel at Bottom */
@@ -544,6 +608,16 @@ footer {
   padding: 2rem;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--primary);
+  text-decoration: underline;
 }
 
 #status-msg {
